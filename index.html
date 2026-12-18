@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Orbit Bastion — Tactical Radial Merge Defense</title>
+  <meta name="description" content="Build and merge orbital turrets around your energy core, survive escalating enemy waves, and crush Boss fleets in this zero-bloat HTML5 strategy defense game." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="hud-bar" aria-label="Game Status">
+      <div class="brand-block">
+        <span class="brand-dot"></span>
+        <span class="brand-name">ORBIT BASTION</span>
+      </div>
+      <div class="stat-group">
+        <div class="stat-pill"><span class="stat-lbl">WAVE</span><strong id="hudWave">1</strong></div>
+        <div class="stat-pill"><span class="stat-lbl">CORE</span><strong id="hudHp">10</strong></div>
+        <div class="stat-pill accent"><span class="stat-lbl">ENERGY</span><strong id="hudEnergy">100</strong></div>
+        <div class="stat-pill"><span class="stat-lbl">SCORE</span><strong id="hudScore">0</strong></div>
+        <div class="stat-pill best-pill"><span class="stat-lbl">BEST</span><strong id="hudBest">0</strong></div>
+      </div>
+      <div class="ctrl-group">
+        <button id="btnSpeed" class="icon-btn" type="button" title="Toggle 2x Speed">1×</button>
+        <button id="btnMute" class="icon-btn" type="button" title="Toggle Sound">SFX ON</button>
+        <button id="btnPause" class="icon-btn" type="button" title="Pause">PAUSE</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="gameCanvas" aria-label="Orbit Bastion Arena"></canvas>
+
+      <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+      <div id="startOverlay" class="overlay-card">
+        <div class="kicker">TACTICAL MERGE DEFENSE</div>
+        <h1>ORBIT BASTION</h1>
+        <p class="lead">Deploy orbital turrets onto the 8 reactor pads. Tap two matching-tier turrets to <strong>MERGE</strong> them into stronger weapons and survive escalating Boss waves.</p>
+        <div class="rules-grid">
+          <div class="rule-chip"><strong>1. Build</strong><span>Tap any empty pad (30 E)</span></div>
+          <div class="rule-chip"><strong>2. Merge</strong><span>Tap 2 same-tier turrets</span></div>
+          <div class="rule-chip"><strong>3. Bosses</strong><span>Every 5th wave drops bonus</span></div>
+        </div>
+        <button id="btnPlay" class="cta-btn" type="button">DEPLOY CORE</button>
+        <div class="sub-note">Desktop click or Mobile tap · Instant 60 FPS · PerryZ Studio</div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay-card hidden">
+        <div class="kicker">REACTOR STANDBY</div>
+        <h2>PAUSED</h2>
+        <p class="lead">Defense grid is on hold. Resume whenever you are ready.</p>
+        <button id="btnResume" class="cta-btn" type="button">RESUME</button>
+      </div>
+
+      <div id="gameOverOverlay" class="overlay-card hidden">
+        <div class="kicker">CORE BREACHED</div>
+        <h2>DEFENSE ENDED</h2>
+        <div class="summary-grid">
+          <div class="sum-box"><span>WAVE REACHED</span><strong id="overWave">1</strong></div>
+          <div class="sum-box"><span>FINAL SCORE</span><strong id="overScore">0</strong></div>
+          <div class="sum-box"><span>MAX TIER</span><strong id="overTier">T1</strong></div>
+          <div class="sum-box"><span>BEST SCORE</span><strong id="overBest">0</strong></div>
+        </div>
+        <button id="btnRestart" class="cta-btn" type="button">PLAY AGAIN</button>
+      </div>
+    </main>
+
+    <footer class="action-bar" aria-label="Tactical Controls">
+      <button id="btnSpawn" class="act-btn primary" type="button">
+        <span class="act-title">+ DEPLOY TURRET</span>
+        <span id="spawnCostLbl" class="act-sub">30 ENERGY</span>
+      </button>
+      <button id="btnPulse" class="act-btn secondary" type="button">
+        <span class="act-title">NOVA PULSE</span>
+        <span id="pulseSubLbl" class="act-sub">80 ENERGY · CLEAR NEARBY</span>
+      </button>
+      <div class="hint-strip">
+        <span id="actionHint">Tap empty pad to build · Tap matching turrets to merge</span>
+      </div>
+    </footer>
+  </div>
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
