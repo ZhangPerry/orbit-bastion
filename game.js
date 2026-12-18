@@ -103,6 +103,7 @@
     const minDim = Math.min(width, height);
     padOrbitR = Math.max(66, Math.min(122, minDim * 0.21));
     arenaR = Math.max(150, minDim * 0.48);
+    syncHud();
   }
 
   function getPadPos(idx) {
@@ -125,9 +126,10 @@
     hudEnergy.textContent = String(Math.floor(state.energy));
     hudScore.textContent = String(state.score);
     hudBest.textContent = String(bestScore);
+    const compactHud = window.innerWidth <= 560;
     btnSpeed.textContent = state.speedMult === 2 ? "2×" : "1×";
-    btnMute.textContent = audio.muted ? "SFX OFF" : "SFX ON";
-    btnPause.textContent = state.mode === "paused" ? "RESUME" : "PAUSE";
+    btnMute.textContent = compactHud ? (audio.muted ? "MUTE" : "SFX") : (audio.muted ? "SFX OFF" : "SFX ON");
+    btnPause.textContent = compactHud ? (state.mode === "paused" ? "▶" : "❚❚") : (state.mode === "paused" ? "RESUME" : "PAUSE");
 
     const cost = getBuildCost();
     const hasEmpty = state.pads.some((p) => !p);

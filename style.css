@@ -119,6 +119,8 @@ html, body {
   padding: 7px 11px;
   border-radius: 8px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
 }
 
@@ -359,8 +361,8 @@ html, body {
 
 @media (max-width: 720px) {
   .hud-bar {
-    padding: 8px 10px;
-    gap: 6px;
+    padding: 7px 8px;
+    gap: 5px;
   }
   .brand-block {
     display: none;
@@ -368,16 +370,29 @@ html, body {
   .best-pill {
     display: none;
   }
-  .stat-pill {
-    padding: 4px 7px;
+  .stat-group {
     gap: 4px;
+    min-width: 0;
+  }
+  .stat-pill {
+    padding: 4px 5px;
+    gap: 3px;
+  }
+  .stat-lbl {
+    font-size: 9px;
+    letter-spacing: 0.03em;
   }
   .stat-pill strong {
-    font-size: 13px;
+    font-size: 12px;
+  }
+  .ctrl-group {
+    gap: 4px;
+    flex-shrink: 0;
   }
   .icon-btn {
-    padding: 6px 8px;
-    font-size: 11px;
+    padding: 6px 7px;
+    font-size: 10px;
+    letter-spacing: 0.02em;
   }
   .action-bar {
     padding: 8px 10px;
